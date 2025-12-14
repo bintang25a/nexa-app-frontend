@@ -1,0 +1,264 @@
+:root {
+  --primary: #ea5845;
+  --secondary: #e8c752;
+  --thirdnary: #f4e3a6;
+
+  --white: #fff;
+  --black: #000;
+
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+
+  --px-8: calc(0.25vw + 0.25vh);
+  --px-12: calc(0.375vw + 0.375vh);
+  --px-16: calc(0.5vw + 0.5vh);
+  --px-24: calc(0.75vw + 0.75vh);
+  --px-32: calc(1vw + 1vh);
+  --px-40: calc(1.25vw + 1.25vh);
+  --px-48: calc(1.5vw + 1.5vh);
+  --px-56: calc(1.75vw + 1.75vh);
+  --px-64: calc(2vw + 2vh);
+  --px-128: calc(4vw + 4vh);
+  --px-192: calc(6vw + 6vh);
+  --px-256: calc(8vw + 8vh);
+
+  --spx-8: 1vh;
+  --spx-12: 1.5vh;
+  --spx-16: 2vh;
+  --spx-24: 3vh;
+  --spx-32: 4vh;
+  --spx-40: 5vh;
+  --spx-48: 6vh;
+  --spx-56: 7vh;
+  --spx-64: 8vh;
+  --spx-128: 16vh;
+  --spx-192: 24vh;
+  --spx-256: 32vh;
+
+  --fs-1: clamp(4px, calc(0.33vw + 0.17vh), 0.675rem);
+  --fs-2: clamp(6px, calc(0.67vw + 0.34vh), 1.25rem);
+  --fs-3: clamp(8px, calc(0.88vw + 0.44vh), 1.75rem);
+  --fs-4: clamp(10px, calc(1.17vw + 0.59vh), 2.25rem);
+  --fs-5: clamp(12px, calc(1.47vw + 0.74vh), 3rem);
+  --fs-6: clamp(14px, calc(1.76vw + 0.88vh), 3.5rem);
+  --fs-7: clamp(16px, calc(2.05vw + 1.03vh), 4rem);
+  --fs-8: clamp(18px, calc(2.34vw + 1.17vh), 5rem);
+  --fs-9: clamp(20px, calc(2.93vw + 1.47vh), 6rem);
+  --fs-10: clamp(22px, calc(3.52vw + 1.76vh), 7rem);
+  --fs-11: clamp(24px, calc(4.1vw + 2.05vh), 8rem);
+  --fs-12: clamp(26px, calc(4.69vw + 2.35vh), 9rem);
+
+  --btn-danger: #dc3545;
+  --btn-warning: #f59e0b;
+  --btn-info: #0dcaf0;
+  --btn-save: #28a745;
+  --btn-neutral: #868e96;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  scroll-behavior: smooth;
+
+  transition: 0.3s ease-in-out;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+   10. Create a root stacking context
+ */
+#root,
+#__next {
+  isolation: isolate;
+}
+
+#root {
+  width: 100%;
+  height: max-content;
+}
+
+/* ===== Custom confirm & loading modal style start ===== */
+.confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  .confirm-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--px-24);
+    background: var(--white);
+    padding: var(--px-24);
+    border-radius: var(--px-8);
+    max-width: var(--px-320);
+    box-shadow: 0 2px 1px var(--gray-100);
+    text-align: center;
+    font-size: var(--fs-2);
+
+    .logo {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      font-size: var(--px-128);
+    }
+    .logo.success {
+      color: var(--btn-save);
+    }
+    .logo.failed {
+      color: var(--btn-danger);
+    }
+
+    .confirm-buttons {
+      display: flex;
+      justify-content: center;
+      gap: var(--px-32);
+
+      button {
+        padding: var(--px-8) var(--px-16);
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        color: var(--white);
+        transition: 0.2s ease;
+        font-size: var(--fs-2);
+      }
+      button.danger {
+        background-color: var(--btn-danger);
+      }
+      button.save {
+        background-color: var(--btn-info);
+      }
+      button:hover {
+        background-color: var(--gray-200);
+      }
+    }
+
+    .loading {
+      aspect-ratio: 1/1;
+      width: var(--px-64);
+      height: var(--px-64);
+      border: 5px solid var(--gray-100);
+      border-top: 5px solid var(--secondary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: auto;
+    }
+  }
+}
+
+@media screen and (max-width: 1365px) {
+  .confirm-overlay .confirm-box {
+    max-width: var(--spx-192);
+    padding: var(--spx-24);
+    gap: var(--spx-12);
+
+    .logo {
+      font-size: var(--spx-64);
+    }
+
+    .confirm-buttons button {
+      padding: var(--spx-8) var(--spx-16);
+    }
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* ===== Custom confirm & loading modal style end ===== */
